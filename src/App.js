@@ -14,8 +14,8 @@ const App = () => {
 
   const pageSize = 6;
 
-  const apiKey =
-    "pub_07a51d2e35864658bb1a932514988191";
+const apiKey =
+  process.env.REACT_APP_NEWS_API_KEY;
 
   const getInitialTheme = () => {
     const saved = localStorage.getItem('darkMode');
