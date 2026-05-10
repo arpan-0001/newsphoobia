@@ -1,0 +1,234 @@
+/* ═══════════════════════════════════════════════════════════
+   App.css  —  NEWS-PHOOBIA background & global styles
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Reset ── */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── App container ── */
+.app-container {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  transition: color 0.35s ease;
+}
+
+/* Grain overlay */
+.app-container::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  mix-blend-mode: overlay;
+  transition: opacity 0.35s ease;
+}
+
+/* Animated mesh blobs */
+.app-container::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  animation: meshDrift 18s ease-in-out infinite alternate;
+  transition: opacity 0.4s ease;
+}
+
+@keyframes meshDrift {
+  0%   { background-position: 0% 0%, 100% 100%, 50% 0%; }
+  33%  { background-position: 30% 20%, 70% 80%, 20% 60%; }
+  66%  { background-position: 60% 50%, 40% 30%, 80% 90%; }
+  100% { background-position: 100% 100%, 0% 0%, 50% 100%; }
+}
+
+/* ─────────────────────────────────────────
+   LIGHT MODE
+   ───────────────────────────────────────── */
+.light-mode {
+  color: #111;
+  background-color: #f7f4f0;
+}
+
+.light-mode::before { opacity: 0.04; }
+
+.light-mode.app-container::after {
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 10%,  rgba(255, 200, 180, 0.45) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 85% 20%,  rgba(180, 210, 255, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 60% at 50% 95%,  rgba(245, 230, 195, 0.4)  0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 75%,  rgba(200, 235, 210, 0.3)  0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 5%  80%,  rgba(220, 195, 255, 0.25) 0%, transparent 60%);
+  background-color: #f7f4f0;
+  background-size: 120% 120%, 110% 110%, 130% 130%, 100% 100%, 115% 115%;
+  opacity: 1;
+}
+
+/* ─────────────────────────────────────────
+   DARK MODE
+   ───────────────────────────────────────── */
+.dark-mode {
+  color: #f0f0f0;
+  background-color: #0c0c12;
+}
+
+.dark-mode::before { opacity: 0.055; }
+
+.dark-mode.app-container::after {
+  background:
+    radial-gradient(ellipse 65% 50% at 10% 15%,  rgba(230, 57,  70,  0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 10%,  rgba(30,  140, 200, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 75% 60% at 55% 90%,  rgba(80,  60,  180, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 85% 80%,  rgba(20,  160, 120, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 0%  60%,  rgba(230, 100, 30,  0.10) 0%, transparent 55%);
+  background-color: #0c0c12;
+  background-size: 120% 120%, 110% 110%, 130% 130%, 100% 100%, 115% 115%;
+  opacity: 1;
+}
+
+/* ══════════════════════════════════════════
+   Content above blobs — skip fixed elements
+   ══════════════════════════════════════════ */
+.app-container > *:not(.np-nav):not(.np-drawer) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════
+   CARD OVERRIDES
+   ══════════════════════════════════════════ */
+.light-mode .ni-card {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+}
+
+.dark-mode .ni-card {
+  background: rgba(22, 22, 34, 0.72) !important;
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+/* ══════════════════════════════════════════
+   FILTER BAR
+   ══════════════════════════════════════════ */
+.light-mode .news-filter-container {
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+}
+
+.dark-mode .news-filter-container {
+  background: rgba(18, 18, 28, 0.65);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+}
+
+/* ══════════════════════════════════════════
+   FORM CONTROLS
+   ══════════════════════════════════════════ */
+.dark-mode .form-control,
+.dark-mode .form-select {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #f0f0f0;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark-mode .form-control:focus,
+.dark-mode .form-select:focus {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #e63946;
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.18);
+  color: #f0f0f0;
+}
+
+/* ══════════════════════════════════════════
+   TEXT MUTED
+   ══════════════════════════════════════════ */
+.dark-mode .text-muted {
+  color: #999 !important;
+}
+
+/* ══════════════════════════════════════════
+   SCROLLBAR
+   ══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 8px; }
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.4);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.65);
+}
+
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ══════════════════════════════════════════
+   PAGE TITLE
+   ══════════════════════════════════════════ */
+h2 {
+  font-family: 'Playfair Display', 'Bebas Neue', serif;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 36px;
+}
+
+.light-mode h2 { color: #0d0d0d; }
+.dark-mode  h2 { color: #f0f0f0; }
+
+/* ══════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════ */
+.light-mode footer {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  color: #333;
+}
+
+.dark-mode footer {
+  background: rgba(12, 12, 18, 0.8);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: #aaa;
+}
+
+/* ══════════════════════════════════════════
+   LINKS
+   ══════════════════════════════════════════ */
+.dark-mode a { color: #90caf9; }
+
+/* ══════════════════════════════════════════
+   TRANSITIONS
+   ══════════════════════════════════════════ */
+.app-container,
+.app-container::before,
+.app-container::after,
+.ni-card,
+.news-filter-container,
+.form-control,
+.form-select,
+footer {
+  transition:
+    background 0.38s ease,
+    background-color 0.38s ease,
+    border-color 0.38s ease,
+    color 0.38s ease,
+    box-shadow 0.38s ease,
+    backdrop-filter 0.38s ease,
+    opacity 0.38s ease;
+}

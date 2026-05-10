@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Card shell ── */
+.ni-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ni-card-bg, #fff);
+  border: 1px solid var(--ni-card-border, rgba(0,0,0,0.07));
+  box-shadow: 0 2px 12px var(--ni-card-shadow, rgba(0,0,0,0.06));
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.ni-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow:
+    0 24px 60px var(--ni-card-shadow-hover, rgba(0,0,0,0.18)),
+    0 0 0 1.5px rgba(230,57,70,0.35);
+  border-color: rgba(230,57,70,0.5);
+}
+
+/* ── Accent glow line at top on hover ── */
+.ni-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e63946, #ff6b6b, #e63946);
+  background-size: 200% 100%;
+  z-index: 10;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: none;
+}
+
+.ni-card:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+/* Theme tokens — light */
+[data-theme="light"] .ni-card,
+:root:not([data-theme]) .ni-card {
+  --ni-card-bg: #ffffff;
+  --ni-card-border: rgba(0,0,0,0.07);
+  --ni-card-border-hover: rgba(230,57,70,0.4);
+  --ni-card-shadow: rgba(0,0,0,0.06);
+  --ni-card-shadow-hover: rgba(0,0,0,0.18);
+  --ni-title-color: #0d0d0d;
+  --ni-desc-color: #555;
+  --ni-meta-color: #888;
+  --ni-overlay-start: rgba(0,0,0,0);
+  --ni-overlay-end: rgba(0,0,0,0.55);
+  --ni-btn-border: #0d0d0d;
+  --ni-btn-color: #0d0d0d;
+  --ni-btn-hover-bg: #e63946;
+  --ni-btn-hover-color: #fff;
+  --ni-divider: rgba(0,0,0,0.07);
+  --ni-img-filter: none;
+}
+
+/* Theme tokens — dark */
+[data-theme="dark"] .ni-card {
+  --ni-card-bg: #16161e;
+  --ni-card-border: rgba(255,255,255,0.08);
+  --ni-card-border-hover: rgba(230,57,70,0.5);
+  --ni-card-shadow: rgba(0,0,0,0.3);
+  --ni-card-shadow-hover: rgba(0,0,0,0.6);
+  --ni-title-color: #f0f0f0;
+  --ni-desc-color: #aaa;
+  --ni-meta-color: #666;
+  --ni-overlay-start: rgba(0,0,0,0);
+  --ni-overlay-end: rgba(0,0,0,0.72);
+  --ni-btn-border: rgba(255,255,255,0.25);
+  --ni-btn-color: #f0f0f0;
+  --ni-btn-hover-bg: #e63946;
+  --ni-btn-hover-color: #fff;
+  --ni-divider: rgba(255,255,255,0.07);
+  --ni-img-filter: brightness(0.88);
+}
+
+/* ── Image wrapper ── */
+.ni-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ni-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--ni-overlay-start) 40%,
+    var(--ni-overlay-end) 100%
+  );
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.ni-card:hover .ni-img-wrap::after {
+  opacity: 0.5;
+}
+
+.ni-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--ni-img-filter, none);
+  transition:
+    transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    filter 0.35s ease,
+    brightness 0.35s ease;
+  display: block;
+}
+
+.ni-card:hover .ni-img {
+  transform: scale(1.09);
+  filter: var(--ni-img-filter, none) brightness(1.08) saturate(1.1);
+}
+
+/* ── Source badge ── */
+.ni-source {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  background: #e63946;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 8px rgba(230,57,70,0.4);
+  backdrop-filter: blur(4px);
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+}
+
+.ni-card:hover .ni-source {
+  transform: scale(1.08) translateY(-1px);
+  box-shadow: 0 4px 16px rgba(230,57,70,0.55);
+}
+
+/* ── Card body ── */
+.ni-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+  gap: 0;
+  transition: background 0.35s ease;
+}
+
+/* ── Title ── */
+.ni-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ni-title-color);
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+  transition:
+    color 0.25s ease,
+    letter-spacing 0.25s ease;
+}
+
+.ni-card:hover .ni-title {
+  color: #e63946;
+  letter-spacing: 0em;
+}
+
+/* ── Description ── */
+.ni-desc {
+  font-size: 0.83rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ni-desc-color);
+  flex-grow: 1;
+  margin: 0 0 14px;
+  transition: color 0.25s ease;
+}
+
+.ni-card:hover .ni-desc {
+  color: var(--ni-title-color);
+  opacity: 0.85;
+}
+
+/* ── Divider ── */
+.ni-divider {
+  height: 1px;
+  background: var(--ni-divider);
+  margin-bottom: 14px;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+  transform-origin: left;
+}
+
+.ni-card:hover .ni-divider {
+  background: linear-gradient(90deg, #e63946, transparent);
+  transform: scaleX(1.0);
+}
+
+/* ── Meta row ── */
+.ni-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.73rem;
+  color: var(--ni-meta-color);
+  margin-bottom: 14px;
+  line-height: 1.3;
+  transition: color 0.25s ease;
+}
+
+.ni-card:hover .ni-meta {
+  color: #e63946;
+}
+
+.ni-meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.ni-meta-author {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+.ni-meta-date {
+  white-space: nowrap;
+}
+
+/* ── Read more button ── */
+.ni-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ni-btn-border);
+  background: transparent;
+  color: var(--ni-btn-color);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    letter-spacing 0.25s ease;
+  margin-top: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ripple effect on button */
+.ni-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.12);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.ni-btn:hover::before {
+  transform: translateX(100%);
+}
+
+.ni-btn:hover {
+  background: var(--ni-btn-hover-bg);
+  color: var(--ni-btn-hover-color);
+  border-color: transparent;
+  box-shadow:
+    0 6px 20px rgba(230,57,70,0.4),
+    0 2px 8px rgba(230,57,70,0.2);
+  transform: translateY(-2px) scale(1.02);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+
+.ni-btn-arrow {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ni-btn:hover .ni-btn-arrow {
+  transform: translateX(5px);
+}
+
+/* ── Image error fallback ── */
+.ni-img-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  transition: transform 0.35s ease;
+}
+
+.ni-card:hover .ni-img-fallback {
+  transform: scale(1.06);
+}

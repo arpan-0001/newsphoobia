@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── Theme tokens ── */
+[data-theme="light"] {
+  --nf-bg: rgba(255,255,255,0.75);
+  --nf-border: rgba(0,0,0,0.08);
+  --nf-color: #111;
+  --nf-muted: #888;
+  --nf-strong: #0d0d0d;
+  --nf-pill-bg: rgba(0,0,0,0.05);
+  --nf-pill-border: rgba(0,0,0,0.10);
+  --nf-pill-hover: rgba(0,0,0,0.09);
+  --nf-select-bg: rgba(255,255,255,0.9);
+  --nf-select-border: rgba(0,0,0,0.12);
+  --nf-select-hover: rgba(230,57,70,0.06);
+  --nf-divider: rgba(0,0,0,0.07);
+  --nf-badge-count: #e63946;
+}
+
+[data-theme="dark"] {
+  --nf-bg: rgba(22,22,34,0.70);
+  --nf-border: rgba(255,255,255,0.08);
+  --nf-color: #f0f0f0;
+  --nf-muted: #777;
+  --nf-strong: #fff;
+  --nf-pill-bg: rgba(255,255,255,0.05);
+  --nf-pill-border: rgba(255,255,255,0.10);
+  --nf-pill-hover: rgba(255,255,255,0.09);
+  --nf-select-bg: rgba(255,255,255,0.06);
+  --nf-select-border: rgba(255,255,255,0.12);
+  --nf-select-hover: rgba(230,57,70,0.10);
+  --nf-divider: rgba(255,255,255,0.07);
+  --nf-badge-count: #e63946;
+}
+
+/* ── Wrapper ── */
+.nf-bar {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--nf-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--nf-border);
+  border-radius: 16px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--nf-color);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+/* ── Left: page info ── */
+.nf-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nf-page-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--nf-muted);
+}
+
+.nf-page-info strong {
+  color: var(--nf-strong);
+  font-weight: 600;
+}
+
+/* article count badge */
+.nf-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--nf-pill-bg);
+  border: 1px solid var(--nf-pill-border);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--nf-badge-count);
+  letter-spacing: 0.02em;
+}
+
+/* vertical divider */
+.nf-vdivider {
+  width: 1px;
+  height: 18px;
+  background: var(--nf-divider);
+  flex-shrink: 0;
+}
+
+/* ── Control group ── */
+.nf-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--nf-select-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--nf-select-bg);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.nf-control:focus-within {
+  border-color: #e63946;
+  box-shadow: 0 0 0 3px rgba(230,57,70,0.15);
+}
+
+.nf-control-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--nf-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-right: 1px solid var(--nf-divider);
+  height: 34px;
+  user-select: none;
+}
+
+.nf-control-label svg {
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.nf-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--nf-color);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0 28px 0 10px;
+  height: 34px;
+  cursor: pointer;
+  min-width: 70px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+}
+
+.nf-select option {
+  background: var(--nf-select-bg, #fff);
+  color: var(--nf-color, #111);
+}
+
+/* ── Right ── */
+.nf-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .nf-bar {
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+
+  .nf-left,
+  .nf-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
