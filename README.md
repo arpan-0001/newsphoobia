@@ -29,7 +29,7 @@ https://newsphoobia.vercel.app
 ## ⚙️ Installation
 
 ```bash
-git clone https://github.com/yourusername/newsphobia.git
+git clone https://github.com/arpan-0001/newsphobia.git
 cd newsphobia
 npm install
 npm start
